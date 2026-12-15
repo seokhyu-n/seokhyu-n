@@ -17,7 +17,8 @@ Software Developer | Android · Backend · AI
 `Spring Boot` `Kafka` `FastAPI` `Node.js` `Firebase` `PostgreSQL` `MySQL`
 
 **AI / ML**
-`PyTorch` `TensorFlow Lite` `MoveNet` `OpenAI API` `Claude API`
+`PyTorch` `TensorFlow Lite` `MoveNet` `OpenAI API` `Claude API`  
+`RAG` `하이브리드 검색(BM25 · 벡터)` `리랭킹(bge-reranker-v2-m3)` `임베딩(KURE-v1)` `HyDE` `MCP` `LLM 평가`
 
 **Deploy**
 `Render` `Linux`
@@ -28,6 +29,22 @@ Software Developer | Android · Backend · AI
 ---
 
 ### Featured Projects
+
+**[insurance-policy-rag](https://github.com/seokhyu-n/insurance-policy-rag)**  
+보험 약관 RAG 검색 & 상담사용 멀티턴 RAG 챗봇
+
+하이브리드 검색(BM25 + KURE-v1, RRF)에 bge 리랭커와 HyDE를 더하고, Run마다 한 가지씩 바꿔 비교하면서 검색 성능을 개선했습니다.
+
+- 대회 리더보드 MRR@5 0.5321(공식 Baseline) → **0.9733** (Claude Opus 리랭킹 포함, Opus 없는 구조는 0.8911)
+- 상담 챗봇은 멀티턴 평가셋(11개 대화, 41턴)으로 v1 → v3 개선: 상태 정확도 0.732 → 0.951, Hit@5 0.833 → 0.917
+
+**[game-wiki-agent](https://github.com/seokhyu-n/game-wiki-agent)**  
+1인 개발 게임의 위키 자동 최신화 파이프라인 & 게임 문서 검색 MCP 서버
+
+게임 저장소의 문서와 코드에서 자료를 뽑아 위키 화면 생성과 자동 검사까지 명령 하나로 실행합니다. 한 단계라도 실패하면 중단하고, 마지막 확인과 공개는 사람이 결정합니다.
+
+- 15단계 파이프라인, 실제 실행 84초 (화면 74장)
+- 읽기 전용 MCP 서버 (도구 10개, 토큰 인증): 게임 데이터 조회, 기획 문서 의미 검색
 
 **[SmartBulk](https://github.com/seokhyu-n/SmartBulk-app)**  
 AI 기반 개인 맞춤 운동 추천 및 자세 피드백 Android 애플리케이션
