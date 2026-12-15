@@ -45,6 +45,7 @@ Software Developer | Android · Backend · AI
 
 - 15단계 파이프라인, 실제 실행 84초 (화면 74장)
 - 읽기 전용 MCP 서버 (도구 10개, 토큰 인증): 게임 데이터 조회, 기획 문서 의미 검색
+- GitHub Actions로 게임 변경을 확인해 PR을 만들고, 실패하면 LangChain 에이전트가 원인을 진단 (이 부분의 코드는 비공개)
 
 **[hw2-bug-triage](https://github.com/seokhyu-n/hw2-bug-triage)**  
 자유 서술 버그 제보를 구조화하고 담당자에게 배정하는 LLM 트리아지 서비스
@@ -74,7 +75,8 @@ Kotlin으로 개발한 Android 앱으로, TensorFlow Lite MoveNet을 이용한 �
 - FastAPI 백엔드 + PyTorch 기반 경로 예측 모델
 - Kakao Local API / OpenStreetMap 지오코딩
 - OSRM 실도로 라우팅, Leaflet 지도 시각화
-- 초기 모델은 Baseline 대비 평균 −2.65%였지만, capacity-only repair + best-of-20 샘플링으로 **평균 +7.2% 개선**
+- v1(학교 프로젝트): 초기 모델은 Baseline 대비 평균 −2.65%였지만, capacity-only repair + best-of-20 샘플링으로 평균 +7.2% 개선
+- v2(2026.11): 같은 모델로 추론과 후처리를 고쳐, 실제 도로 거리가 Nearest Neighbor보다 **평균 13.3%(고객 20명) · 12.2%(50명) 짧아짐**. 참조 해 OR-Tools보다는 11.2% · 13.0% 김
 
 **[RunBuddy](https://github.com/seokhyu-n/RunBuddy)** · 팀 프로젝트 (3명)  
 실시간 러닝 트래킹 & AI 러닝 코치 Android 앱
